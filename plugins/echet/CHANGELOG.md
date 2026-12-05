@@ -2,7 +2,8 @@
 
 Member-facing notes, with the release number (`nn.nn`, plugin + served content), are in guild-content `chet/whats-new.md` (Chet's). This file is the engineering log.
 
-## 2.0.12 (2026-11-24) · release unchanged (2.13)
+## 2.0.12 (2026-12-05) · release 2.14
+- Typed links (Start Context ontology, Start decision 2026-11-28): routes for "link X to Y", new cards, "what links to X" and "Chet, upgrade my links" run the folder's `procedures/entity/` (fetched with `procedures/lint/build_links.py` when missing or older). Health check reports setup checks s1-s5, s5 being typed-link lint. Content in guild-content #46 (release 2.14). Charlie 2026-12-05: "push all the latest Chet features to eChet, esp ontology".
 - Dream route checks the folder's dream-pass copy against the served template and offers once to update it, so members get dream v1.1 (repeated-failure fixes, stale sweep, prevalence on every item; guild-content PR). Charlie 2026-11-24 "2 yes" after the Anthropic dreaming-talk review. No release bump: update to an existing agent.
 
 ## 2.0.11 (2026-11-18) · release 2.12
