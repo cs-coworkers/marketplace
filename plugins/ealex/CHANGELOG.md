@@ -1,5 +1,8 @@
 # ealex changelog
 
+## 0.2.1 (2026-12-06)
+- The router files one end-of-task line through `start_report_issue` (outcome plus one sentence; no client data; member's words only on a yes). PRD "agents stay plugins" v2 §5. No content change; ships on its own.
+
 ## 0.2.0 (2026-11-20)
 - Working content moves to the Start connector (PRD "agents stay plugins"). Each work skill (`runway`, `weekly-review`, `investor-update`, `interview-synthesis`, `pivot-review`, `plan-read`, `idea-test`, `raise-prep`) now opens with the access check line, fetches its procedure with `agent_content` (agent `alex`), says its as-of date, and stops if the fetch fails. Hard limits stay in each skill's Rules.
 - The router keeps identity, access check, routing, cadence and rules; the records table and rules (item `records`) and the cf-status / cf-continue / cf-update definitions (item `founder-verbs`) are fetched too.
