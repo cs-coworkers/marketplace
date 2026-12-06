@@ -1,5 +1,11 @@
 # ekarin changelog
 
+## 0.2.0 (2026-12-06)
+- Working content moves to the Start connector (PRD "agents stay plugins" v2). `site-test` and `test-plan` now open with the access check line, fetch their procedure with `agent_content` (agent `karin`: items `site-test-steps`, `site-test-checklist`, `site-test-report`, `test-plan-steps`), say the as-of date, and stop if the fetch fails. Hard limits stay in each skill's Rules.
+- `site-test/checklist.md` and `site-test/report-template.md` are removed from the plugin; they are content items `site-test-checklist` and `site-test-report`.
+- The router files one end-of-task line through `start_report_issue` (outcome plus one sentence; no client data; member's words only on a yes).
+- Needs guild-content `agents/karin/content/*.md` (4 items) merged before this ships.
+
 ## 0.1.2 (2026-11-18)
 Testing method from a member's own routine (LTCareNav, 2026-11-16):
 - **Personas:** the test plan holds made-up visitors and how they answer; a new **persona run** ("Karin, persona run") takes one persona through every tool and logs each answer. Questions the persona doesn't cover go to the member and are added to the persona.
