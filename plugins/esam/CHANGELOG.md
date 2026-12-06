@@ -1,5 +1,11 @@
 # Sam: what's new
 
+## 0.2.0 (2026-12-06)
+- Working content moves to the Start connector (PRD "agents stay plugins" v2). `social-week`, `blog-draft` and `brand-check` keep the access check line, fetch their procedure with `agent_content` (agent `sam`: items `social-week`, `blog-draft`, `brand-check`, `channel-fit`), say the as-of date, and stop if the fetch fails. Hard limits stay in each skill's Rules; stage-don't-post stays in the router.
+- The router files one end-of-task line through `start_report_issue` (outcome plus one sentence; no client data; member's words only on a yes).
+- Upgrade line and "what's new" say v0.2.0.
+- Needs guild-content `agents/sam/content/*.md` (4 items) merged before this ships.
+
 ## 0.1.6 (2026-11-24)
 - Stage, don't post: with Claude in Chrome, Sam types the post into the composer and stops; you press Post. Otherwise each post comes in its own copy box.
 - Channel fit: LinkedIn hook in the first lines, no body link by default, X under 280 characters.
