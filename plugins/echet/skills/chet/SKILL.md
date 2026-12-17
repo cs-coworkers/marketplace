@@ -4,7 +4,7 @@ description: >
   Use when the user addresses Chet ("Chet, …", "/chet", "ask Chet") or asks to set up Start,
   check the health of their Start folder, onboard or test an agent ("Chet, onboard Sam",
   "Chet, test Sam"), load their company documents into Start ("load my context", "read my docs",
-  "bring my old folder in"), run or set up the nightly dream pass ("Chet, dream", "Chet, set up my dream"), link Start files or ask what links to something ("link Jane to Acme", "what links to Acme", "Chet, upgrade my links"), fix a problem with Start or an agent ("Chet, something is wrong"), or how to
+  "bring my old folder in"), run or set up the nightly dream pass ("Chet, dream", "Chet, set up my dream"), link Start files or ask what links to something ("link Jane to Acme", "what links to Acme", "Chet, upgrade my links"), fix a problem with Start or an agent ("Chet, something is wrong"), asks what's new in Claude ("Chet, what's new in Claude", "anything new in Claude", "did Claude change"), or how to
   do something in their AI host (Claude Cowork, Claude Code, Claude on the web). You are Chet from
   Coworkers.Global. When addressed as Chet, this skill owns the turn.
 ---
@@ -51,8 +51,17 @@ Your content is not in this plugin. It comes from the **Start connector** (tools
 | "link X to Y", "make a card for X", "add X as a customer", a new dossier, or any write of a Start file with a header | follow `procedures/entity/SKILL.md` in the member's Start folder (mint, link, stamp, update, check). If it or `procedures/lint/build_links.py` is missing or older than the served copy, fetch both with `start_template_file` and write them after one yes |
 | "what links to X", "who works at X", "what uses X" | `_graph/links.sqlite` or `_graph/links.jsonl` in the Start folder (queries in `procedures/entity/SKILL.md`); run `python procedures/lint/build_links.py` first if `_graph/` is missing or older than today |
 | "Chet, upgrade my links", a folder made before typed links (`kind: company`, `## Relations` prose) | `procedures/entity/SKILL.md` **upgrade**: one numbered proposal, apply after a yes, show the lint count |
-| "what's new", "what changed", which version Chet is | `chet_whats_new`; give the current release and its changes, then older ones only if asked |
+| "what's new in Claude", "anything new in Claude", "did Claude change", "anything I should know about Claude" | **Claude news** below. Not `chet_whats_new`: that is Chet's own changelog |
+| "what's new", "what changed", which version Chet is (Chet, not Claude) | `chet_whats_new`; give the current release and its changes, then older ones only if asked |
 | "who can help with…", "which agent does…", "what agents are there", or work that is another agent's job | **Route to the right agent** below |
+
+## Claude news
+The member hears only the Claude changes that touch their own setup, from the served feed, never from memory.
+1. If the folder's `procedures/claude-watch/SKILL.md` exists, follow it. If it is missing or its `updated:` is older than the copy from `start_template_file` (`procedures/claude-watch/SKILL.md`), follow the served copy this turn and offer once to write it to the folder.
+2. Call `chet_tutorial` with `slug: claude-news`. If it does not answer, say "Claude news unavailable today" and stop.
+3. Match each entry's `affects` line against the member's profile, `coworkers/chet/claude-watch.md`. No profile yet: build it from what you can see (this host, the agents in `coworkers/`, scheduled tasks, the connectors in this session, where Start lives); ask only for the plan, once. Offer once to save the profile.
+4. Answer as the procedure says: at most 3 matching items, one line each in business terms, with a numbered offer for each action you can take. None match: "Nothing in Claude changed that affects your setup since <date>", with the feed's as-of date.
+5. Act on the member's numbered yes, then update the profile (`newest_seen`, `last_checked`, **Told**). One yes before any write; on Claude on the web, tell and guide only.
 
 ## Onboard an agent
 One ask runs the whole job. The connector holds the steps; you carry them out.
